@@ -16,9 +16,14 @@ import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 import { ElMessage } from "element-plus";
+const API_BASE = (import.meta.env.VITE_API_BASE || "").replace(/\/$/, "");
+const appPath = () => {
+  const path = window.location.pathname;
+  return path.endsWith('/') ? path : `${path}/`;
+};
 const openUrl = (url: string) => {
-  if (url.startsWith('/')) {
-    url = window.location.origin + url;
+  if (url.startsWith('/') && !url.startsWith('//')) {
+    url = window.location.origin + API_BASE + url;
   }
   window.open(url);
 };
@@ -27,7 +32,7 @@ const route = useRoute();
 const copyText = (text: any, style = 0) => {
   ElMessage.success(t('fileBox.copySuccess'));
   if (style === 1) {
-    text = window.location.origin + '/#/?code=' + text;
+    text = window.location.origin + appPath() + '#/?code=' + text;
   }
   const temp: any = document.createElement('textarea');
   temp.value = text;
@@ -64,7 +69,9 @@ function renderMarkdown(message: string) {
 function getQrCodeUrl(code: string) {
   // 否是接收的文件，如果是则返回下载直链，否则拼接分享链接
   if (code) {
-    return code.toString().startsWith('/share/download') ? window.location.origin + code : window.location.origin + '/#/?code=' + code;
+    return code.toString().startsWith('/share/download')
+      ? window.location.origin + API_BASE + code
+      : window.location.origin + appPath() + '#/?code=' + code;
   }
   else {
     return '';

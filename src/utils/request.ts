@@ -1,8 +1,9 @@
 // @ts-ignore
 import axios from "axios";
 import { ElMessage } from "element-plus";
+const apiBase = (import.meta.env.VITE_API_BASE || "").replace(/\/$/, "");
 const instance = axios.create({
-  baseURL: import.meta.env.DEV ? "http://localhost:12345" : "/",
+  baseURL: apiBase || (import.meta.env.DEV ? "http://localhost:12345" : "/"),
   timeout: 6000000,
 });
 instance.interceptors.request.use(
