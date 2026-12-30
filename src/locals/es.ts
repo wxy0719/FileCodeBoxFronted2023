@@ -99,6 +99,7 @@ export default {
       size: 'Tamaño de archivo',
       expired_at: 'Fecha de caducidad',
       uploader_ip: 'IP del remitente',
+      upload_time: 'Hora de subida',
       file_path: 'Ruta del archivo',
       action: 'Acción',
       delete: 'Eliminar',

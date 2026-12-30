@@ -28,6 +28,11 @@
         </template>
       </el-table-column>
       <el-table-column prop="uploader_ip" :label="t('admin.fileView.uploader_ip')" />
+      <el-table-column prop="created_at" :label="t('admin.fileView.upload_time')">
+        <template #default="scope">
+          <span>{{ formatTimestamp(scope.row.created_at) }}</span>
+        </template>
+      </el-table-column>
       <el-table-column prop="file_path" :label="t('admin.fileView.file_path')" />
       <el-table-column>
         <template #header>

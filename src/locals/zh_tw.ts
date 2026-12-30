@@ -99,6 +99,7 @@ export default {
       size: '文件大小',
       expired_at: '過期時間',
       uploader_ip: '上傳者 IP',
+      upload_time: '上傳時間',
       file_path: '文件路徑',
       action: '操作',
       delete: '刪除',
