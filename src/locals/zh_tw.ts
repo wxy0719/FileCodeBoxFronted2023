@@ -98,6 +98,7 @@ export default {
       expired_count: '可用次數',
       size: '文件大小',
       expired_at: '過期時間',
+      uploader_ip: '上傳者 IP',
       file_path: '文件路徑',
       action: '操作',
       delete: '刪除',

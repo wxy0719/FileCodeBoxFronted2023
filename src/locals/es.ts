@@ -98,6 +98,7 @@ export default {
       expired_count: 'Número de veces disponible',
       size: 'Tamaño de archivo',
       expired_at: 'Fecha de caducidad',
+      uploader_ip: 'IP del remitente',
       file_path: 'Ruta del archivo',
       action: 'Acción',
       delete: 'Eliminar',

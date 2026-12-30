@@ -27,6 +27,7 @@
           <span>{{ scope.row.expired_at ? formatTimestamp(scope.row.expired_at) : t('admin.fileView.forever') }}</span>
         </template>
       </el-table-column>
+      <el-table-column prop="uploader_ip" :label="t('admin.fileView.uploader_ip')" />
       <el-table-column prop="file_path" :label="t('admin.fileView.file_path')" />
       <el-table-column>
         <template #header>

@@ -98,6 +98,7 @@ export default {
       expired_count: 'Available Times',
       size: 'File Size',
       expired_at: 'Expiration Time',
+      uploader_ip: 'Uploader IP',
       file_path: 'File Path',
       action: 'Action',
       delete: 'Delete',
